@@ -78,6 +78,22 @@
 
   // Keep the loader limited to Home, Projects and the shared logo link.
   if (routeLoader) {
+    // Show the branded loader on initial entry while critical media begins
+    // loading behind it. Keep a short minimum display so it feels intentional.
+    const loaderStarted = performance.now();
+    routeLoader.classList.add('is-visible');
+    routeLoader.setAttribute('aria-hidden', 'false');
+    const dismissInitialLoader = () => {
+      const remaining = Math.max(0, 1100 - (performance.now() - loaderStarted));
+      window.setTimeout(() => {
+        routeLoader.classList.remove('is-visible');
+        routeLoader.setAttribute('aria-hidden', 'true');
+      }, remaining);
+    };
+    if (document.readyState === 'complete') dismissInitialLoader();
+    else window.addEventListener('load', dismissInitialLoader, { once: true });
+    window.setTimeout(dismissInitialLoader, 2200);
+
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
       if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
