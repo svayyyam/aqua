@@ -244,3 +244,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ScrollTrigger pinning must use the viewport, not a contained section. */
+.services-page section { contain: none; }

@@ -30,8 +30,22 @@
   <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/process-parallax.css">
 </head>
-<body>
-<!-- Navigation -->
+<body class="services-page">
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <img decoding="async" src="assets/compressed/logo-white.webp" alt="Loading...">
+  </div>
+  <script>
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 600);
+      }
+    });
+  </script>
+
+  <!-- Navigation -->
   <header class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">
@@ -61,8 +75,8 @@
     <!-- Page Hero -->
     <section class="page-hero">
       <div class="page-hero__bg">
-        <video id="service-hero-video" loop muted playsinline preload="none" poster="assets/compressed/hero-background.webp" data-background-video="assets/compressed/service-hero.mp4" style="width: 100%; height: 100%; object-fit: cover;">
-
+        <video id="service-hero-video" autoplay loop muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover;">
+          <source src="assets/compressed/service-hero.mp4" type="video/mp4">
         </video>
         <div class="hero-blend-overlay" style="position: absolute; bottom: -1px; left: 0; width: 100%; height: 120px; background: linear-gradient(to top, #9CB4CC 0%, transparent 100%); z-index: 1; pointer-events: none;"></div>
       </div>
@@ -132,8 +146,8 @@
             <div class="process-step__inner">
               <div class="process-step__phase">Phase 06</div>
               <h2 class="process-step__title">Tile Installation</h2>
-              <p class="process-step__desc">Our team prepares the surface, plans the layout and fixes tiles using MYK LATICRETE materials selected for the work.</p>
-              <p class="process-step__desc">Grouting and final finish checks complete the installation. Tile finishing is separate from the pool’s waterproofing system.</p>
+              <p class="process-step__desc">Our team prepares the surface and fixes tiles using MYK LATICRETE materials selected for the work.</p>
+              <p class="process-step__desc">The pool starts to come alive with color and texture.</p>
             </div>
           </div>
 
@@ -185,7 +199,7 @@
         <!-- Service 1: Swimming Pool Construction -->
         <div class="service-detail__row reveal">
           <div class="service-detail__image-wrap is-portrait">
-            <video controls playsinline preload="none" poster="assets/compressed/tile-installation-poster.webp" width="720" height="1280" aria-label="Pool tile installation by our team"><source src="assets/compressed/tile-installation.mp4" type="video/mp4"></video>
+            <video id="service-loop-video" muted playsinline autoplay></video>
           </div>
           <div class="service-detail__content">
             <div class="service-detail__number">01</div>
@@ -193,13 +207,12 @@
             <p class="service-detail__desc">We specialize in the end-to-end construction of premium swimming pools. Our process ensures a perfect blend of structural integrity and aesthetic excellence, using the finest materials and expert labour.</p>
             <ul class="service-detail__features">
               <li class="service-detail__feature">Exclusive <strong>Piccolo Mosaic Tiles</strong> provider</li>
-              <li class="service-detail__feature"><strong>MYK LATICRETE distributor</strong> — materials selected for each job</li>
+              <li class="service-detail__feature">Advanced <strong>MYK Laticrete</strong> products for bonding</li>
               <li class="service-detail__feature">Full labour part of installation handled by experts</li>
               <li class="service-detail__feature">Rigorous system of installation with documented process</li>
               <li class="service-detail__feature">Engineer led supervision</li>
             </ul>
             <a href="contact.html" class="btn-outline">Request This Service &rarr;</a>
-            <a href="index.html#installation" class="btn-ghost">See Our Tile Installation Process &rarr;</a>
           </div>
         </div>
 
@@ -211,6 +224,28 @@
     </section>
 
 
+
+    <section class="service-detail" id="tile-installation">
+      <div class="container">
+        <div class="service-detail__row reveal">
+          <div class="service-detail__image-wrap is-portrait">
+            <video controls playsinline preload="none" poster="assets/compressed/tile-installation-poster.webp" width="720" height="1280" aria-label="Pool tile installation by our team"><source src="assets/compressed/tile-installation.mp4" type="video/mp4"></video>
+          </div>
+          <div class="service-detail__content">
+            <div class="service-detail__number">02</div>
+            <h2 class="service-detail__title">Tile Installation, Step by Step</h2>
+            <p class="service-detail__desc">Watch our team at work. From preparing the surface to checking the final finish, we handle every stage of tile installation.</p>
+            <ul class="service-detail__features">
+              <li class="service-detail__feature">Surface preparation and tile layout</li>
+              <li class="service-detail__feature">Careful fixing with MYK LATICRETE materials</li>
+              <li class="service-detail__feature">Grouting and final finish checks</li>
+              <li class="service-detail__feature">MYK LATICRETE distributorship — materials selected for each job</li>
+            </ul>
+            <a href="index.html#installation" class="btn-outline">Explore Our Installation Process &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- CTA Banner -->
     <section class="cta-banner">
@@ -280,7 +315,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/nav.js"></script>
-  <script src="js/media.js"></script>
   <script src="js/scroll.js"></script>
   <script src="js/parallax.js"></script>
   <script src="js/process-parallax.js"></script>
