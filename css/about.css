@@ -288,6 +288,13 @@
    ═══════════════════════════════════════════════════════ */
 
 @media (max-width: 768px) {
+  /* Keep the mobile story focused on the content; the hero and document
+     preview photos are intentionally desktop-only. */
+  .page-hero,
+  .company-story__image {
+    display: none;
+  }
+
   .company-story__grid {
     grid-template-columns: 1fr;
   }
