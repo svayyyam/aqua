@@ -640,13 +640,15 @@
             const imgWrap = slide.querySelector('.pin-slide__img-wrap');
             const meta = slide.querySelector('.pin-slide__meta');
 
-            // Images scale up and slide in
+            // Each still photo enters from the left and settles to the right
+            // as the page scrolls down through the pinned collection.
             if (imgWrap) {
               gsap.fromTo(imgWrap, 
-                { scale: 0.8, opacity: 0, y: 40 },
+                { scale: 0.8, opacity: 0, x: -80, y: 40 },
                 {
                   scale: 1,
                   opacity: 1,
+                  x: 0,
                   y: 0,
                   ease: 'power2.out',
                   scrollTrigger: {
