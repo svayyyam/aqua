@@ -359,6 +359,26 @@
   opacity: 1;
 }
 
+/* ── Company Catalogue ── */
+.catalogue-showcase {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.catalogue-showcase__intro { max-width: 760px; margin-bottom: 2.5rem; }
+.catalogue-showcase__intro > p { max-width: 620px; margin-top: 1rem; color: var(--color-text-secondary); line-height: 1.8; }
+.catalogue-showcase__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--glass-radius);
+  background: #040d1a;
+  box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+.catalogue-showcase__frame iframe { display: block; width: 100%; height: min(72vh, 760px); min-height: 460px; border: 0; background: #040d1a; }
+.catalogue-showcase__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 1.25rem 1.5rem; border-top: 1px solid var(--color-border); }
+.catalogue-showcase__actions .btn-outline, .catalogue-showcase__actions .btn-ghost { margin: 0; }
+
 /* ── Featured Projects ── */
 .featured-projects__grid {
   display: grid;
@@ -908,6 +928,9 @@
   .about-snippet__stats {
     gap: 1.5rem;
   }
+
+  .catalogue-showcase__frame iframe { height: 560px; min-height: 0; }
+  .catalogue-showcase__actions { padding: 1rem; }
 }
 
 @media (max-width: 480px) {
