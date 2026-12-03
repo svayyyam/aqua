@@ -55,9 +55,16 @@
   pointer-events: none;
   transition: opacity .25s ease, visibility .25s ease;
 }
+.route-loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 13, 26, .58);
+  z-index: 0;
+}
 .route-loader.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
-.route-loader img { width: min(360px, 72vw); height: auto; filter: invert(1) hue-rotate(180deg) brightness(1.2); }
-.route-loader span { color: var(--color-accent-light); font: .7rem var(--ff-accent); letter-spacing: .28em; text-transform: uppercase; }
+.route-loader img { position: relative; z-index: 1; width: min(500px, 86vw); height: auto; filter: invert(1) hue-rotate(180deg) brightness(1.2); }
+.route-loader span { position: relative; z-index: 1; color: var(--color-accent-light); font: .7rem var(--ff-accent); letter-spacing: .28em; text-transform: uppercase; }
 
 @media (max-width: 768px) {
   .route-loader { background-image: url('../assets/preloader-bg-mobile.jpg'); }
