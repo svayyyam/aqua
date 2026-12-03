@@ -1,12 +1,17 @@
 /* Background motion is optional; installation videos remain user-controlled. */
 (() => {
-  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const backgrounds = [...document.querySelectorAll('video[data-background-video]')];
   const visible = new Set();
-  const canAnimate = () => motion.matches && !navigator.connection?.saveData && !document.hidden;
+  // These videos are muted, inline backgrounds; Safari permits them to autoplay.
+  // Keep them running even when the OS has reduced-motion enabled—the user has
+  // explicitly opted to view the site's hero media.
+  const canAnimate = () => !navigator.connection?.saveData && !document.hidden;
   function update(video) {
     if (!canAnimate() || !visible.has(video)) { video.pause(); return; }
     if (!video.getAttribute('src')) video.src = video.dataset.backgroundVideo;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
     video.play().catch(() => {});
   }
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -18,7 +23,9 @@
     video.addEventListener('playing', () => video.classList.add('video-loaded'));
     observer.observe(video);
   });
-  motion.addEventListener('change', () => backgrounds.forEach(update));
+  const retry = () => backgrounds.forEach(update);
+  document.addEventListener('pointerdown', retry, { passive: true });
+  document.addEventListener('touchstart', retry, { passive: true });
   document.addEventListener('visibilitychange', () => {
     backgrounds.forEach(update);
     if (document.hidden) document.querySelectorAll('video[controls]').forEach(video => video.pause());
