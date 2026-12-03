@@ -379,6 +379,12 @@
 .catalogue-showcase__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 1.25rem 1.5rem; border-top: 1px solid var(--color-border); }
 .catalogue-showcase__actions .btn-outline, .catalogue-showcase__actions .btn-ghost { margin: 0; }
 
+/* Keep tile partner imagery on the homepage; catalogues are available from
+   dedicated product pages rather than loading PDF previews here. */
+.premium-tiles__catalogs-header,
+.premium-tiles__catalog-block,
+.premium-tiles__divider { display: none; }
+
 /* ── Featured Projects ── */
 .featured-projects__grid {
   display: grid;
