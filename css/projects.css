@@ -112,6 +112,19 @@ body.projects-page {
   flex-shrink: 0;
 }
 
+/* Used only if the animation library is unavailable. The section remains
+   pinned while a lightweight scroll listener translates the cards. */
+.gallery-native-fallback {
+  height: calc(100vh + var(--gallery-distance, 0px)) !important;
+  overflow: visible !important;
+  display: block !important;
+}
+.gallery-native-fallback .pin-wrap {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
 /* ── Individual Slide ── */
 .pin-slide {
   width: 55vw;
@@ -649,6 +662,8 @@ body.projects-page {
 @media (max-width: 768px), (prefers-reduced-motion: reduce) {
   #sectionPin { height: auto; display: block; overflow: visible; padding-block: 3rem !important; }
   #sectionPin::before, #sectionPin::after { display: none; }
+  .gallery-native-fallback { height: auto !important; }
+  .gallery-native-fallback .pin-wrap { position: static; overflow-x: auto; }
   .pin-slide__meta { position: relative; bottom: auto; left: auto; padding: 1.5rem 0 0; }
   .pin-slide__number { display: none; }
 }

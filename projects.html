@@ -575,6 +575,29 @@
       });
 
       // 2. GSAP Animations
+      // A small native fallback keeps the collection animated when a CDN
+      // blocks GSAP (common on privacy-focused browsers or slow networks).
+      const initNativeGallery = () => {
+        const section = document.querySelector('#sectionPin');
+        const wrap = section?.querySelector('.pin-wrap');
+        if (!section || !wrap) return;
+        section.classList.add('gallery-native-fallback');
+        const update = () => {
+          const distance = Math.max(0, wrap.scrollWidth - window.innerWidth);
+          section.style.setProperty('--gallery-distance', `${distance}px`);
+          const start = section.offsetTop;
+          const progress = Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, distance)));
+          wrap.style.transform = `translate3d(${-distance * progress}px, 0, 0)`;
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      };
+
+      if (!window.gsap || !window.ScrollTrigger) {
+        initNativeGallery();
+        return;
+      }
       gsap.registerPlugin(ScrollTrigger);
 
       // Hero animations
@@ -595,7 +618,7 @@
         gsap.matchMedia().add('(min-width: 769px)', () => {
           if (!pinWrap || !pinSection) return;
           const pinWrapWidth = () => pinWrap.scrollWidth;
-          const horizontalScrollLength = () => pinWrapWidth() - window.innerWidth;
+          const horizontalScrollLength = () => Math.max(0, pinWrapWidth() - window.innerWidth);
 
           const pinTween = gsap.to(pinWrap, {
             x: () => -horizontalScrollLength(),
