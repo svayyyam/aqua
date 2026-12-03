@@ -7,7 +7,6 @@
   opacity: 0;
   transform: translateY(40px);
   transition: opacity 0.7s ease, transform 0.7s ease;
-  will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
@@ -27,7 +26,6 @@
   opacity: 0;
   transform: translateX(-60px);
   transition: opacity 0.7s ease, transform 0.7s ease;
-  will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
@@ -41,7 +39,6 @@
   opacity: 0;
   transform: translateX(60px);
   transition: opacity 0.7s ease, transform 0.7s ease;
-  will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
@@ -208,4 +205,26 @@
   70% { transform: translate(0%, 15%); }
   80% { transform: translate(3%, 35%); }
   90% { transform: translate(-10%, 10%); }
+}
+
+/* ── Respect prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

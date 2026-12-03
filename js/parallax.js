@@ -1,19 +1,22 @@
 /* ═══════════════════════════════════════════════════════
-   AQUA ENTERPRISE — Parallax Effect
+   AQUA ENTERPRISE — Parallax Effect (Optimized)
    ═══════════════════════════════════════════════════════ */
 
 (function () {
+  // Skip parallax on mobile — it's expensive and barely visible
+  if (window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) return;
+
   const heroImg = document.querySelector('.hero__bg img, .page-hero__bg img');
-  
   if (!heroImg) return;
+
+  // Promote to GPU layer once
+  heroImg.style.willChange = 'transform';
+  heroImg.style.backfaceVisibility = 'hidden';
 
   let ticking = false;
 
   function updateParallax() {
-    const scrollY = window.scrollY;
-    if (heroImg) {
-      heroImg.style.transform = `translate3d(0, ${scrollY * 0.4}px, 0)`;
-    }
+    heroImg.style.transform = `translate3d(0, ${window.scrollY * 0.4}px, 0)`;
     ticking = false;
   }
 

@@ -51,7 +51,7 @@ body {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%237dd3fc' stroke='white' stroke-width='1'%3E%3Cpath d='M5.5 3.21V20.8c0 .45.54.67.85.35l4.83-4.83 2.3 5.17c.14.33.52.48.84.34l2.45-1.09c.32-.14.47-.52.33-.84l-2.3-5.17 6.67-.15c.31 0 .47-.38.25-.61L6.35 2.85a.5.5 0 0 0-.85.36z'/%3E%3C/svg%3E"), auto;
 }
 
-/* Grain Texture Overlay */
+/* Grain Texture Overlay — GPU-composited, isolated from layout */
 body::before {
   content: '';
   position: fixed;
@@ -63,6 +63,16 @@ body::before {
   background-repeat: repeat;
   background-size: 256px 256px;
   backface-visibility: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/* Disable grain overlay on mobile to save GPU memory */
+@media (max-width: 768px) {
+  body::before {
+    display: none;
+  }
 }
 
 /* Custom Scrollbar */
@@ -175,6 +185,7 @@ main {
 section {
   padding-block: var(--section-padding);
   position: relative;
+  contain: layout style;
 }
 
 .section-divider {
@@ -370,6 +381,16 @@ section {
   -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--shadow-nav);
   padding: 1rem 0;
+  will-change: backdrop-filter;
+  contain: layout style;
+}
+
+/* Reduce blur on mobile for smoother scrolling */
+@media (max-width: 768px) {
+  .nav.scrolled {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 .nav__inner {
@@ -518,8 +539,8 @@ section {
   position: fixed;
   inset: 0;
   background: rgba(4, 13, 26, 0.97);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   z-index: 999;
   display: flex;
   flex-direction: column;

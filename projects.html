@@ -30,24 +30,9 @@
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/3d-slider.css">
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body class="projects-page">
-  <!-- Preloader -->
-  <div id="preloader" class="preloader">
-    <img decoding="async" src="assets/compressed/logo-white.webp" alt="Loading...">
-  </div>
-  <script>
-    window.addEventListener('load', () => {
-      const preloader = document.getElementById('preloader');
-      if (preloader) {
-        preloader.classList.add('hidden');
-        setTimeout(() => preloader.remove(), 600);
-      }
-    });
-  </script>
-  <!-- NAV -->
+<!-- NAV -->
   <header class="nav" id="main-nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">
@@ -76,8 +61,8 @@
   <main>
     <!-- HERO -->
     <section class="premium-hero">
-      <video class="premium-hero__video" autoplay loop muted playsinline>
-        <source src="assets/compressed/hero-page.mp4" type="video/mp4">
+      <video class="premium-hero__video" loop muted playsinline preload="none" poster="assets/compressed/hero-background.webp" data-background-video="assets/compressed/hero-light.mp4">
+
       </video>
       <div class="premium-hero__overlay"></div>
       <div class="premium-hero__content">
@@ -97,6 +82,17 @@
           <span class="section-label">The Collection</span>
           <h2>A Symphony of<br><em>Design & Water</em></h2>
           <p>Every pool we design is a one-of-a-kind composition — engineered for longevity and shaped for wonder.</p>
+        </div>
+
+        <div class="pin-slide">
+          <div class="pin-slide__img-wrap">
+            <img loading="lazy" decoding="async" src="assets/compressed/completed-infinity-pool.webp" srcset="assets/compressed/completed-infinity-pool-small.webp 600w, assets/compressed/completed-infinity-pool.webp 1200w" sizes="(max-width: 768px) 90vw, 65vw" width="1200" height="1598" alt="Completed infinity pool with turquoise mosaic tiles and a detailed pool floor">
+          </div>
+          <div class="pin-slide__meta">
+            <span class="pin-slide__number">12</span>
+            <h3>Every Tile, Every Detail</h3>
+            <p>A completed pool from our work — a closer look at the mosaic finish and edge detailing.</p>
+          </div>
         </div>
 
         <!-- Photo 1 -->
@@ -556,12 +552,16 @@
 
   <script src="js/cursor.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/media.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/3d-slider.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Sticky Nav Logic
       window.addEventListener('scroll', () => {
         const nav = document.getElementById('main-nav');
+        if (!nav) return;
         if (window.scrollY > 60) {
           nav.classList.add('nav--scrolled');
         } else {
@@ -584,19 +584,20 @@
         const pinWrap = document.querySelector('.pin-wrap');
         const pinSection = document.querySelector('#sectionPin');
 
-        if (pinWrap && pinSection) {
-          const pinWrapWidth = pinWrap.scrollWidth;
-          const horizontalScrollLength = pinWrapWidth - window.innerWidth;
+        gsap.matchMedia().add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+          if (!pinWrap || !pinSection) return;
+          const pinWrapWidth = () => pinWrap.scrollWidth;
+          const horizontalScrollLength = () => pinWrapWidth() - window.innerWidth;
 
           const pinTween = gsap.to(pinWrap, {
-            x: -horizontalScrollLength,
+            x: () => -horizontalScrollLength(),
             ease: 'none',
             scrollTrigger: {
               trigger: pinSection,
               pin: true,
               scrub: 1,
               start: 'top top',
-              end: () => `+=${pinWrapWidth}`,
+              end: () => `+=${pinWrapWidth()}`,
               invalidateOnRefresh: true,
             }
           });
@@ -641,14 +642,14 @@
                   scrollTrigger: {
                     trigger: pinSection,
                     start: 'top top',
-                    end: () => `+=${pinWrapWidth}`,
+                    end: () => `+=${pinWrapWidth()}`,
                     scrub: true,
                   }
                 }
               );
             }
           });
-        }
+        });
 
         // Refresh after everything loads
         ScrollTrigger.refresh();

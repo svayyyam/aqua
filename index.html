@@ -14,19 +14,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aqua Enterprise | Vadodara's Premier Aquatic Design</title>
   <meta name="description" content="Vadodara's premier aquatic design and construction professionals. Where Vision Flows Into Reality.">
-  
+
   <!-- Preload critical resources -->
-  <link rel="preload" as="video" href="assets/compressed/hero-page.mp4" type="video/mp4">
+  <link rel="preload" as="image" href="assets/compressed/hero-background.webp">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
   <link rel="shortcut icon" href="assets/favicon.png?v=3">
-  
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-  
+
   <!-- CSS -->
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
@@ -36,24 +36,6 @@
   <link rel="stylesheet" href="css/premium-tiles.css">
 </head>
 <body>
-  <!-- Preloader -->
-  <div id="preloader" class="preloader">
-    <img src="assets/compressed/logo-white.webp" alt="Loading...">
-  </div>
-  <script>
-    const preloaderStart = Date.now();
-    window.addEventListener('load', () => {
-      const elapsed = Date.now() - preloaderStart;
-      const remaining = Math.max(0, 1200 - elapsed);
-      const preloader = document.getElementById('preloader');
-      setTimeout(() => {
-        if (preloader) {
-          preloader.classList.add('hidden');
-          setTimeout(() => preloader.remove(), 600);
-        }
-      }, remaining);
-    });
-  </script>
   <!-- Navigation -->
   <header class="nav">
     <div class="nav__inner">
@@ -68,7 +50,7 @@
         <a href="contact.html" class="nav__link">Contact</a>
       </nav>
       <a href="contact.html" class="nav__cta">Get a Quote</a>
-      
+
       <!-- Hamburger -->
       <button class="nav__hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
@@ -89,8 +71,7 @@
     <!-- Section 1: Hero -->
     <section class="hero">
       <div class="hero__bg">
-        <video id="hero-bg-video" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover;">
-          <source src="assets/compressed/hero-page.mp4" type="video/mp4">
+        <video id="hero-bg-video" muted loop playsinline preload="none" poster="assets/compressed/hero-background.webp" data-background-video="assets/compressed/hero-light.mp4" style="width: 100%; height: 100%; object-fit: cover;">
         </video>
 
         <div class="hero-blend-overlay" style="position: absolute; bottom: -1px; left: 0; width: 100%; height: 250px; background: linear-gradient(to top, #0B6EA6 0%, transparent 100%); z-index: 1; pointer-events: none;"></div>
@@ -102,11 +83,11 @@
           <span class="hero__title-line2 hero-word">Where Water Inspires.</span>
         </h1>
         <p class="hero__subtitle hero-delayed">
-          Vadodara's premier aquatic design and construction experts. Every pool crafted with precision, every ripple begins with a vision.
+          From surface preparation to the final finish, our team brings careful execution to every pool. Pool construction and tile installation, with responsibility at every stage.
         </p>
         <div class="hero__buttons hero-delayed">
           <a href="projects.html" class="btn-primary">Explore Our Work</a>
-          <a href="contact.html" class="btn-outline">Get a Quote</a>
+          <a href="#installation" class="btn-outline">See How We Work</a>
         </div>
       </div>
       <div class="hero__scroll hero-delayed">
@@ -117,13 +98,33 @@
       </div>
     </section>
 
-    <!-- Section 2: Process GSAP Animation -->
-    <section class="process-gsap">
-      <h2 class="process-gsap__heading">Your Dream Pool in 4 Easy Steps</h2>
-      <div class="process-gsap__container">
-        <img src="assets/frame.webp" alt="Process Frame" class="process-gsap__frame" loading="lazy" decoding="async">
-        <canvas id="process-canvas"></canvas>
-        <img src="assets/process /ezgif-frame-241.jpg" alt="Process Steps" class="process-gsap__mobile-fallback" loading="lazy" decoding="async">
+    <section class="installation" id="installation" aria-labelledby="installation-heading">
+      <div class="container">
+        <div class="installation__intro">
+          <div class="section-label">THE WORK BEHIND THE FINISH</div>
+          <h2 class="section-heading" id="installation-heading">Care in every layer.<br><span>Precision in every tile.</span></h2>
+          <p>Beautiful pools start with work you can trust. Our team handles every stage of tile installation, from preparing the surface to checking the finished detail.</p>
+        </div>
+        <div class="installation__grid">
+          <figure class="installation__film">
+            <video controls playsinline preload="none" poster="assets/compressed/tile-installation-poster.webp" width="720" height="1280" aria-label="Watch our team installing pool tiles" aria-describedby="installation-caption">
+              <source src="assets/compressed/tile-installation.mp4" type="video/mp4">
+              <a href="assets/compressed/tile-installation.mp4">Watch the installation video</a>
+            </video>
+            <figcaption id="installation-caption"><span>ON SITE / TILE INSTALLATION</span>See our team at work, preparing and fixing pool tiles.</figcaption>
+          </figure>
+          <div class="installation__details">
+            <ol class="installation__steps">
+              <li><span>01</span><div><h3>Prepare the surface</h3><p>Prepare the base before tile fixing begins, giving the installation a sound starting point.</p></div></li>
+              <li><span>02</span><div><h3>Plan the tile layout</h3><p>Set out the tile arrangement with attention to alignment, edges and the overall finish.</p></div></li>
+              <li><span>03</span><div><h3>Fix with care</h3><p>Use MYK LATICRETE materials selected for the work, with careful placement of each tile.</p></div></li>
+              <li><span>04</span><div><h3>Grout the joints</h3><p>Complete the joints neatly, paying attention to the detail between the tiles.</p></div></li>
+              <li><span>05</span><div><h3>Check the finish</h3><p>Review the installed tiles, alignment and finishing details before handing over the work.</p></div></li>
+            </ol>
+            <div class="installation__brand"><div class="section-label">MATERIALS &amp; EXECUTION</div><h3>MYK LATICRETE</h3><p>As a MYK LATICRETE distributor, we select the materials needed for each job and bring them together with our own installation team.</p></div>
+            <a href="contact.html" class="btn-outline">Discuss Your Project &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -198,16 +199,16 @@
           <div class="why-us__content reveal-left">
             <div class="section-label">WHY CHOOSE US</div>
             <h2 class="section-heading">Why Aqua Enterprise Is <span>THE SMART CHOICE</span></h2>
-            
+
             <div class="why-us__features">
               <div class="why-us__feature">
                 <div class="why-us__feature-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
                 <div>
-                  <h3 class="why-us__feature-title">Professional Transparent Process</h3>
-                  <p class="why-us__feature-desc">Clear communication and detailed planning at every step.</p>
+                  <h3 class="why-us__feature-title">A Clear Installation Process</h3>
+                  <p class="why-us__feature-desc">Surface preparation, layout, fixing, grouting and final finish checks by our team.</p>
                 </div>
               </div>
- 
+
               <div class="why-us__feature">
                 <div class="why-us__feature-icon"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.1L9.4 6.6 8 8 6.6 9.4 2.1 4.7C.8 7.1.3 10.1 2.3 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l3-3c.4-.4.4-1 0-1.4zM8.3 12l-1.6 1.6-4.5-4.5 1.6-1.6 4.5 4.5zm8.9 5.8L12.7 13l3.2-3.2 4.5 4.5-3.2 3.5z"/></svg></div>
                 <div>
@@ -215,13 +216,13 @@
                   <p class="why-us__feature-desc">Handling everything from excavation to final finishing.</p>
                 </div>
               </div>
- 
+
             </div>
           </div>
           <div class="why-us__visual reveal-right">
             <div class="why-us__animation-box">
-              <img src="assets/vertical-frame.webp" alt="Vertical Frame" class="why-us__frame" loading="lazy" decoding="async">
-              <canvas id="pool-animation-canvas"></canvas>
+
+              <img class="execution-pool" src="assets/compressed/completed-infinity-pool.webp" srcset="assets/compressed/completed-infinity-pool-small.webp 600w, assets/compressed/completed-infinity-pool.webp 1200w" sizes="(max-width: 768px) 90vw, 40vw" width="1200" height="1598" alt="Completed infinity pool with mosaic tile detailing" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -233,7 +234,7 @@
     <!-- Section 6b: Video Showcase -->
     <section class="video-showcase">
       <div class="video-showcase__inner">
-        <video class="video-showcase__video" muted loop playsinline preload="none" data-src="assets/compressed/pexels.mp4">
+        <video class="video-showcase__video" muted loop playsinline preload="none" poster="assets/compressed/hero-background.webp" data-background-video="assets/compressed/pexels.mp4">
         </video>
         <div class="video-showcase__overlay"></div>
         <div class="video-showcase__content">
@@ -279,13 +280,13 @@
         <!-- PDF Catalogs -->
         <div class="premium-tiles__catalogs-header">
           <h3 class="premium-tiles__catalogs-title">Browse Our Catalogs</h3>
-          <p class="premium-tiles__catalogs-sub">Explore the full Piccolo range — scroll through each catalog right here.</p>
+          <p class="premium-tiles__catalogs-sub">Explore the Piccolo range. Open a catalogue when you are ready to browse.</p>
         </div>
 
         <!-- Catalog 1: Piccolo Aqua Reflection -->
         <div class="premium-tiles__catalog-block">
           <div class="premium-tiles__pdf-preview">
-            <iframe data-src="assets/pdfjs/web/viewer.html?file=../../premium-tiles/piccolo-aqua-reflection.pdf#toolbar=0" class="premium-tiles__pdf-iframe" title="Piccolo Aqua Reflection Catalog"></iframe>
+            <button type="button" class="catalog-preview" data-catalog="assets/pdfjs/web/viewer.html?file=../../premium-tiles/piccolo-aqua-reflection.pdf#toolbar=0" aria-label="Load Piccolo Aqua Reflection Catalog"><span>PDF CATALOGUE</span><strong>Piccolo Aqua Reflection Catalog</strong><span class="btn-outline">Open Catalogue &rarr;</span></button>
             <a href="assets/premium-tiles/piccolo-aqua-reflection.pdf" target="_blank" class="premium-tiles__enlarge-btn">
               <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
               <span>Enlarge View</span>
@@ -325,7 +326,7 @@
         <!-- Catalog 2: Piccolo Full Catalog -->
         <div class="premium-tiles__catalog-block">
           <div class="premium-tiles__pdf-preview">
-            <iframe data-src="assets/pdfjs/web/viewer.html?file=../../premium-tiles/piccolo-catalog.pdf#toolbar=0" class="premium-tiles__pdf-iframe" title="Piccolo Full Catalog"></iframe>
+            <button type="button" class="catalog-preview" data-catalog="assets/pdfjs/web/viewer.html?file=../../premium-tiles/piccolo-catalog.pdf#toolbar=0" aria-label="Load Piccolo Full Catalog"><span>PDF CATALOGUE</span><strong>Piccolo Full Catalog</strong><span class="btn-outline">Open Catalogue &rarr;</span></button>
             <a href="assets/premium-tiles/piccolo-catalog.pdf" target="_blank" class="premium-tiles__enlarge-btn">
               <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
               <span>Enlarge View</span>
@@ -365,7 +366,7 @@
         <!-- Catalog 3: Piccolo® Premium -->
         <div class="premium-tiles__catalog-block">
           <div class="premium-tiles__pdf-preview">
-            <iframe data-src="assets/pdfjs/web/viewer.html?file=../../premium-tiles/piccolo-premium.pdf#toolbar=0" class="premium-tiles__pdf-iframe" title="Piccolo Premium Collection"></iframe>
+            <button type="button" class="catalog-preview" data-catalog="assets/pdfjs/web/viewer.html?file=../../premium-tiles/piccolo-premium.pdf#toolbar=0" aria-label="Load Piccolo Premium Collection"><span>PDF CATALOGUE</span><strong>Piccolo Premium Collection</strong><span class="btn-outline">Open Catalogue &rarr;</span></button>
             <a href="assets/premium-tiles/piccolo-premium.pdf" target="_blank" class="premium-tiles__enlarge-btn">
               <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
               <span>Enlarge View</span>
@@ -414,7 +415,7 @@
           <div class="awards-strip__label">Partner: <strong>Piccolo Tiles</strong></div>
         </div>
         <div class="awards-strip__item">
-          <div class="awards-strip__label">Partner: <strong>MYK Laticrete</strong></div>
+          <div class="awards-strip__label">Distributor: <strong>MYK LATICRETE</strong></div>
         </div>
         <div class="awards-strip__item">
           <div class="awards-strip__label">Powered by <strong>Homeplus Grp</strong></div>
@@ -423,7 +424,7 @@
           <div class="awards-strip__label">Partner: <strong>Piccolo Tiles</strong></div>
         </div>
         <div class="awards-strip__item">
-          <div class="awards-strip__label">Partner: <strong>MYK Laticrete</strong></div>
+          <div class="awards-strip__label">Distributor: <strong>MYK LATICRETE</strong></div>
         </div>
       </div>
     </section>
@@ -495,62 +496,14 @@
   </footer>
 
   <!-- JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/scroll.js"></script>
   <script src="js/counters.js"></script>
   <script src="js/parallax.js"></script>
-  <script src="js/animation.js"></script>
+  <script src="js/media.js"></script>
   <script src="js/premium-tiles.js"></script>
 
-  <!-- Lazy-load PDF iframes & deferred video showcase -->
-  <script>
-    (function() {
-      // Lazy-load PDF iframes when they scroll into view
-      var lazyIframes = document.querySelectorAll('iframe[data-src]');
-      if (lazyIframes.length && 'IntersectionObserver' in window) {
-        var iframeObserver = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              var iframe = entry.target;
-              iframe.src = iframe.getAttribute('data-src');
-              iframe.removeAttribute('data-src');
-              iframeObserver.unobserve(iframe);
-            }
-          });
-        }, { rootMargin: '200px 0px' });
-        lazyIframes.forEach(function(iframe) { iframeObserver.observe(iframe); });
-      } else {
-        // Fallback: load all immediately
-        lazyIframes.forEach(function(iframe) {
-          iframe.src = iframe.getAttribute('data-src');
-        });
-      }
 
-      // Lazy-load video showcase when it scrolls into view
-      var lazyVideos = document.querySelectorAll('video[data-src]');
-      if (lazyVideos.length && 'IntersectionObserver' in window) {
-        var videoObserver = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              var video = entry.target;
-              var src = video.getAttribute('data-src');
-              video.removeAttribute('data-src');
-              var source = document.createElement('source');
-              source.src = src;
-              source.type = 'video/mp4';
-              video.appendChild(source);
-              video.load();
-              video.play().catch(function() {});
-              videoObserver.unobserve(video);
-            }
-          });
-        }, { rootMargin: '300px 0px' });
-        lazyVideos.forEach(function(video) { videoObserver.observe(video); });
-      }
-    })();
-  </script>
 </body>
 </html>

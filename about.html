@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | Aqua Enterprise</title>
   <meta name="description" content="Learn about Aqua Enterprise, Vadodara's premier aquatic design and construction company.">
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
   <link rel="shortcut icon" href="assets/favicon.png?v=3">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
@@ -30,21 +30,7 @@
   <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
-  <!-- Preloader -->
-  <div id="preloader" class="preloader">
-    <img decoding="async" src="assets/compressed/logo-white.webp" alt="Loading...">
-  </div>
-  <script>
-    window.addEventListener('load', () => {
-      const preloader = document.getElementById('preloader');
-      if (preloader) {
-        preloader.classList.add('hidden');
-        setTimeout(() => preloader.remove(), 600);
-      }
-    });
-  </script>
-
-  <!-- Navigation (Same as index.html) -->
+<!-- Navigation (Same as index.html) -->
   <header class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">
@@ -258,6 +244,7 @@
 
   <script src="js/cursor.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/media.js"></script>
   <script src="js/scroll.js"></script>
   <script src="js/counters.js"></script>
   <script src="js/parallax.js"></script>
@@ -291,8 +278,17 @@
       const svg = document.getElementById('hero-svg');
       const fg = document.getElementById('slide-fg');
       const bg = document.getElementById('slide-bg');
-      
+
       if (svg && fg && bg) {
+        // On mobile, disable the SVG filter animation entirely for performance
+        if (window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) {
+          // Just show the first image statically
+          const filter = document.getElementById('turbulent-dissolve');
+          if (filter) filter.remove();
+          fg.removeAttribute('filter');
+          return;
+        }
+
         const images = [
           'assets/compressed/p1-about.webp',
           'assets/compressed/p2-about.webp',
@@ -300,29 +296,49 @@
           'assets/compressed/p4-about.webp',
           'assets/compressed/p5-about.webp'
         ];
-        let currentPhase = 0; 
+        let currentPhase = 0;
         let bgIndex = 0;
         let fgIndex = 1;
-        
+        let rafId = null;
+        let isVisible = true;
+
         function checkTime() {
+          if (!isVisible) return;
           const t = svg.getCurrentTime() % 8;
-          
+
           if (t > 0.5 && t < 2.0 && currentPhase === 1) {
             fgIndex = (bgIndex + 1) % images.length;
             fg.setAttribute('href', images[fgIndex]);
             currentPhase = 0;
           }
-          
+
           if (t > 4.5 && t < 6.0 && currentPhase === 0) {
             bgIndex = (fgIndex + 1) % images.length;
             bg.setAttribute('href', images[bgIndex]);
             currentPhase = 1;
           }
-          
-          requestAnimationFrame(checkTime);
+
+          rafId = requestAnimationFrame(checkTime);
         }
-        
-        requestAnimationFrame(checkTime);
+
+        // Use IntersectionObserver to pause when hero is off-screen
+        const heroSection = document.querySelector('.page-hero');
+        if (heroSection && 'IntersectionObserver' in window) {
+          const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              isVisible = entry.isIntersecting;
+              if (isVisible && !rafId) {
+                rafId = requestAnimationFrame(checkTime);
+              } else if (!isVisible && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+            });
+          }, { threshold: 0 });
+          heroObserver.observe(heroSection);
+        }
+
+        rafId = requestAnimationFrame(checkTime);
       }
     });
   </script>

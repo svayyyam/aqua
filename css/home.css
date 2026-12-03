@@ -937,3 +937,39 @@
     font-size: 2.2rem;
   }
 }
+/* Installation evidence, using the existing Aqua palette and type. */
+.installation { scroll-margin-top: 100px; background: var(--color-bg-secondary); }
+.installation__intro { max-width: 760px; margin-bottom: 3rem; }
+.installation__intro > p { max-width: 630px; color: var(--color-text-secondary); line-height: 1.85; margin-top: 1.5rem; }
+.installation__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.installation__film { margin: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-bg-card); }
+.installation__film video { display: block; width: 100%; height: auto; max-height: 680px; aspect-ratio: 9 / 16; object-fit: contain; background: #020a14; }
+.installation__film figcaption { padding: 1.25rem 1.5rem; color: var(--color-text-secondary); font-size: .875rem; line-height: 1.7; }
+.installation__film figcaption span { display: block; color: var(--color-accent-light); letter-spacing: .13em; font-size: .7rem; margin-bottom: .4rem; }
+.installation__steps { list-style: none; padding: 0; margin: 0; }
+.installation__steps li { display: flex; gap: 1.4rem; padding: 1.15rem 0; border-bottom: 1px solid var(--color-border); }
+.installation__steps li:first-child { padding-top: 0; }
+.installation__steps li > span { font-family: var(--ff-accent); font-size: 1.4rem; color: var(--color-accent-secondary); }
+.installation__steps h3 { font-family: var(--ff-display); font-size: 1.75rem; margin-bottom: .35rem; }
+.installation__steps p, .installation__brand p { color: var(--color-text-secondary); line-height: 1.75; font-size: .95rem; }
+.installation__brand { margin: 1.5rem 0; padding: 1.5rem; border-left: 2px solid var(--color-accent-secondary); background: rgba(0, 119, 182, .08); }
+.installation__brand .section-label { font-size: .65rem; margin-bottom: .6rem; }
+.installation__brand h3 { font-family: var(--ff-body); letter-spacing: .08em; margin-bottom: .7rem; font-size: 1.2rem; }
+.why-us__animation-box { overflow: hidden; border-radius: 16px; }
+.execution-pool { width: 100%; height: auto; max-height: 620px; object-fit: cover; object-position: center 70%; display: block; }
+.catalog-preview { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; width: 100%; height: 100%; min-height: 320px; padding: 2rem; border: 0; background: linear-gradient(145deg, #071428, #0a3650); color: white; cursor: pointer; text-align: center; }
+.catalog-preview > span:first-child { letter-spacing: .2em; font-size: .75rem; color: var(--color-accent-light); }
+.catalog-preview strong { font-family: var(--ff-display); font-size: clamp(1.6rem, 3vw, 2.5rem); }
+@media (max-width: 768px) {
+  .installation__grid { grid-template-columns: 1fr; }
+  .installation__film { max-width: 420px; width: 100%; margin-inline: auto; }
+  .installation__film video { max-height: 560px; }
+  .hero { min-height: 740px; height: 100svh; }
+  .hero__content { margin-top: 80px; padding: 2rem 1.5rem 4rem; }
+  .hero__buttons { margin-top: 2rem; }
+}
+.why-us__animation-box { aspect-ratio: auto; }
+.hero__bg::after { z-index: 1; pointer-events: none; }
+.hero-delayed { animation-delay: .25s; }
+.hero__bg::after { background: linear-gradient(135deg, rgba(4, 13, 26, .72), rgba(4, 13, 26, .28)); }
+.hero__buttons .btn-outline { background: rgba(4, 13, 26, .55); color: var(--color-accent-light); }
