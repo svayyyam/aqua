@@ -8,10 +8,13 @@
   const canAnimate = () => !navigator.connection?.saveData && !document.hidden;
   function update(video) {
     if (!canAnimate() || !visible.has(video)) { video.pause(); return; }
-    if (!video.getAttribute('src')) video.src = video.dataset.backgroundVideo;
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    if (!video.getAttribute('src')) {
+      video.src = video.dataset.backgroundVideo;
+      video.load();
+    }
     video.play().catch(() => {});
   }
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -20,7 +23,11 @@
     update(entry.target);
   }), { threshold: 0.05 });
   backgrounds.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
     video.addEventListener('playing', () => video.classList.add('video-loaded'));
+    video.addEventListener('loadeddata', () => video.play().catch(() => {}));
     observer.observe(video);
   });
   const retry = () => backgrounds.forEach(update);
