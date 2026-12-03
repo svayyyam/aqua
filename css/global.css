@@ -45,7 +45,11 @@
   place-items: center;
   align-content: center;
   gap: 1rem;
-  background: #040d1a;
+  background-color: #040d1a;
+  background-image: url('../assets/preloader-bg-desktop.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -54,6 +58,10 @@
 .route-loader.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
 .route-loader img { width: min(360px, 72vw); height: auto; filter: invert(1) hue-rotate(180deg) brightness(1.2); }
 .route-loader span { color: var(--color-accent-light); font: .7rem var(--ff-accent); letter-spacing: .28em; text-transform: uppercase; }
+
+@media (max-width: 768px) {
+  .route-loader { background-image: url('../assets/preloader-bg-mobile.jpg'); }
+}
 
 @media (min-width: 1024px) {
   .preloader img {
