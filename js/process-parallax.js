@@ -85,7 +85,7 @@
           ".process-parallax",
           {
             backgroundColor: bgColors[(index + 1) % bgColors.length],
-            duration: 1.5,
+            duration: 0.75,
             ease: "power1.inOut"
           },
           0
@@ -97,7 +97,7 @@
           {
             clipPath: "inset(0% 0% 100% 0%)",
             yPercent: 5,
-            duration: 1.5,
+            duration: 0.75,
             ease: "none"
           },
           0
@@ -109,13 +109,15 @@
           { yPercent: -5 },
           {
             yPercent: 0,
-            duration: 1.5,
+            duration: 0.75,
             ease: "none"
           },
           0
         );
 
-        mainTimeline.add(sectionTL);
+        // Leave a short hold between reveals so each photo transition feels
+        // crisp instead of drifting slowly into the next phase.
+        mainTimeline.add(sectionTL, index * 1.5);
       });
 
       // Text fade-in (separate from the main timeline, won't affect sync)
@@ -160,7 +162,7 @@
             scrollTrigger: {
               trigger: wrapper,
               start: "top 88%",
-              end: "center 45%",
+              end: "center 55%",
               scrub: true,
             },
           }
