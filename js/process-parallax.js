@@ -142,30 +142,34 @@
 
     /* ════ MOBILE ════ */
     "(max-width: 768px)": function () {
-      // Simple scale-up reveal + bg color change per image
+      // Use the same image reveal language as desktop on the readable
+      // single-column mobile layout: each photo rises into view while the
+      // previous colour phase transitions away.
       const wrappers = gsap.utils.toArray(".process-img-wrapper");
       wrappers.forEach((wrapper, index) => {
         const img = wrapper.querySelector("img");
 
         gsap.fromTo(
           img,
-          { scale: 1.1 },
+          { clipPath: "inset(100% 0% 0% 0%)", scale: 1.15, yPercent: 5 },
           {
+            clipPath: "inset(0% 0% 0% 0%)",
             scale: 1,
+            yPercent: 0,
             ease: "none",
             scrollTrigger: {
               trigger: wrapper,
-              start: "top 85%",
-              end: "bottom 15%",
-              scrub: 1,
+              start: "top 88%",
+              end: "center 45%",
+              scrub: true,
             },
           }
         );
 
-        // Background color transition
+        // Match the desktop palette transition at each process phase.
         ScrollTrigger.create({
           trigger: wrapper,
-          start: "top 60%",
+          start: "top 58%",
           onEnter: () => {
             gsap.to(".process-parallax", {
               backgroundColor: bgColors[index % bgColors.length],
@@ -175,7 +179,7 @@
           },
           onEnterBack: () => {
             gsap.to(".process-parallax", {
-              backgroundColor: bgColors[Math.max(0, index - 1) % bgColors.length] || bgColors[0],
+              backgroundColor: bgColors[index % bgColors.length],
               duration: 0.6,
               ease: "power2.inOut"
             });
