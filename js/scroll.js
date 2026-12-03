@@ -61,16 +61,20 @@
 // Keep the installation walkthrough playing continuously on supported
 // browsers. Muted inline playback is allowed on mobile Safari/Chrome.
 (function() {
-  const video = document.getElementById('tile-installation-video');
-  if (!video) return;
-  video.muted = true;
-  video.defaultMuted = true;
-  video.loop = true;
-  video.playsInline = true;
-  const start = () => video.play().catch(() => {});
-  video.addEventListener('canplay', start, { once: true });
-  start();
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && video.paused) start();
+  const videos = [...document.querySelectorAll('video')].filter(video =>
+    [...video.querySelectorAll('source')].some(source => source.src.includes('tile-installation.mp4'))
+    || video.currentSrc.includes('tile-installation.mp4')
+  );
+  videos.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    const start = () => video.play().catch(() => {});
+    video.addEventListener('canplay', start, { once: true });
+    start();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && video.paused) start();
+    });
   });
 })();
