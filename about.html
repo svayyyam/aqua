@@ -280,15 +280,6 @@
       const bg = document.getElementById('slide-bg');
 
       if (svg && fg && bg) {
-        // On mobile, disable the SVG filter animation entirely for performance
-        if (window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) {
-          // Just show the first image statically
-          const filter = document.getElementById('turbulent-dissolve');
-          if (filter) filter.remove();
-          fg.removeAttribute('filter');
-          return;
-        }
-
         const images = [
           'assets/compressed/p1-about.webp',
           'assets/compressed/p2-about.webp',
@@ -296,29 +287,16 @@
           'assets/compressed/p4-about.webp',
           'assets/compressed/p5-about.webp'
         ];
-        let currentPhase = 0;
         let bgIndex = 0;
         let fgIndex = 1;
-        let rafId = null;
         let isVisible = true;
 
-        function checkTime() {
+        function advanceHero() {
           if (!isVisible) return;
-          const t = svg.getCurrentTime() % 8;
-
-          if (t > 0.5 && t < 2.0 && currentPhase === 1) {
-            fgIndex = (bgIndex + 1) % images.length;
-            fg.setAttribute('href', images[fgIndex]);
-            currentPhase = 0;
-          }
-
-          if (t > 4.5 && t < 6.0 && currentPhase === 0) {
-            bgIndex = (fgIndex + 1) % images.length;
-            bg.setAttribute('href', images[bgIndex]);
-            currentPhase = 1;
-          }
-
-          rafId = requestAnimationFrame(checkTime);
+          bgIndex = (bgIndex + 1) % images.length;
+          fgIndex = (bgIndex + 1) % images.length;
+          bg.setAttribute('href', images[bgIndex]);
+          fg.setAttribute('href', images[fgIndex]);
         }
 
         // Use IntersectionObserver to pause when hero is off-screen
@@ -327,18 +305,13 @@
           const heroObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
               isVisible = entry.isIntersecting;
-              if (isVisible && !rafId) {
-                rafId = requestAnimationFrame(checkTime);
-              } else if (!isVisible && rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-              }
             });
           }, { threshold: 0 });
           heroObserver.observe(heroSection);
         }
 
-        rafId = requestAnimationFrame(checkTime);
+        const heroTimer = window.setInterval(advanceHero, 4000);
+        window.addEventListener('beforeunload', () => window.clearInterval(heroTimer), { once: true });
       }
     });
   </script>

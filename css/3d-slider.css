@@ -101,11 +101,11 @@
   border-radius: 12px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: none;
+  border: 0;
   transform-style: preserve-3d;
   transition: transform 0.1s ease-out;
-  background: rgba(0,0,0,0.2);
+  background: transparent;
 }
 
 /* Gradient overlay for text legibility */
@@ -125,7 +125,7 @@
   width: auto;
   height: 100%;
   max-width: 100%;
-  object-fit: contain; /* Prevent cutting */
+  object-fit: cover;
   display: block;
 }
 
