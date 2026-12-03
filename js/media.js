@@ -37,6 +37,14 @@
     backgrounds.forEach(update);
     if (document.hidden) document.querySelectorAll('video[controls]').forEach(video => video.pause());
   });
+  document.querySelectorAll('iframe[data-pdf]').forEach(frame => {
+    const pdfUrl = new URL(frame.dataset.pdf, document.baseURI).href;
+    // PDF.js needs an encoded absolute URL on hosted pages. Direct PDF
+    // rendering is more reliable when the site is opened from file://.
+    frame.src = window.location.protocol === 'file:'
+      ? pdfUrl
+      : `assets/pdfjs/web/viewer.html?file=${encodeURIComponent(pdfUrl)}#toolbar=0`;
+  });
   document.querySelectorAll('[data-catalog]').forEach(button => {
     button.addEventListener('click', () => {
       const frame = document.createElement('iframe');
