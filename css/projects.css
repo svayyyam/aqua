@@ -625,6 +625,7 @@ body.projects-page {
 
 @media (max-width: 768px) {
   /* Elegant Portfolio Mobile */
+  .elegant-portfolio .ep-row--top .ep-img { display: none; }
   .ep-feature-grid { grid-template-columns: 1fr; }
   .ep-list { flex-direction: column; }
   
