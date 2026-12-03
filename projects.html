@@ -589,7 +589,10 @@
         const pinWrap = document.querySelector('.pin-wrap');
         const pinSection = document.querySelector('#sectionPin');
 
-        gsap.matchMedia().add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+        // The collection is intentionally pinned on desktop so the cards travel
+        // left-to-right with the page scroll. Keep this independent of the
+        // reduced-motion setting; the mobile layout remains a native swipe row.
+        gsap.matchMedia().add('(min-width: 769px)', () => {
           if (!pinWrap || !pinSection) return;
           const pinWrapWidth = () => pinWrap.scrollWidth;
           const horizontalScrollLength = () => pinWrapWidth() - window.innerWidth;
@@ -602,7 +605,7 @@
               pin: true,
               scrub: 1,
               start: 'top top',
-              end: () => `+=${pinWrapWidth()}`,
+              end: () => `+=${Math.max(1, horizontalScrollLength())}`,
               invalidateOnRefresh: true,
             }
           });
@@ -647,7 +650,7 @@
                   scrollTrigger: {
                     trigger: pinSection,
                     start: 'top top',
-                    end: () => `+=${pinWrapWidth()}`,
+                    end: () => `+=${Math.max(1, horizontalScrollLength())}`,
                     scrub: true,
                   }
                 }
