@@ -615,7 +615,7 @@
         // The collection is intentionally pinned on desktop so the cards travel
         // left-to-right with the page scroll. Keep this independent of the
         // reduced-motion setting; the mobile layout remains a native swipe row.
-        gsap.matchMedia().add('(min-width: 769px)', () => {
+        gsap.matchMedia().add('(min-width: 0px)', () => {
           if (!pinWrap || !pinSection) return;
           const pinWrapWidth = () => pinWrap.scrollWidth;
           const horizontalScrollLength = () => Math.max(0, pinWrapWidth() - window.innerWidth);

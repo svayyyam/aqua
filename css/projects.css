@@ -655,19 +655,16 @@ body.projects-page {
   }
 }
 
-/* Touch devices browse the gallery with native scrolling, without scroll pinning. */
+/* Mobile keeps the same pinned, scroll-driven gallery language as desktop. */
 @media (max-width: 768px) {
-  .horizontal-gallery { height: auto; min-height: 0; overflow: visible; padding: 3rem 0; }
-  .pin-wrap { width: 100%; height: auto; display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 1.5rem; padding: 1rem 5vw 2rem; }
-  .pin-slide { flex: 0 0 85vw; width: 85vw; height: auto; margin: 0; scroll-snap-align: center; }
+  .horizontal-gallery { height: 100vh; min-height: 0; overflow: hidden; padding: 0; }
+  .pin-wrap { width: max-content; min-width: 100%; height: 100vh; display: flex; overflow: visible; gap: 1.5rem; padding: 1rem 5vw; }
+  .pin-slide { flex: 0 0 85vw; width: 85vw; height: 75vh; margin: 0; }
   .pin-slide__img-wrap { height: 380px; }
   .pin-slide__meta { white-space: normal; }
 }
 @media (max-width: 768px) {
-  #sectionPin { height: auto; display: block; overflow: visible; padding-block: 3rem !important; }
+  #sectionPin { height: 100vh; display: flex; overflow: hidden; padding-block: 0 !important; }
   #sectionPin::before, #sectionPin::after { display: none; }
-  .gallery-native-fallback { height: auto !important; }
-  .gallery-native-fallback .pin-wrap { position: static; overflow-x: auto; }
-  .pin-slide__meta { position: relative; bottom: auto; left: auto; padding: 1.5rem 0 0; }
-  .pin-slide__number { display: none; }
+  .pin-slide__meta { position: absolute; bottom: 1.5rem; left: 1.5rem; padding: 0; }
 }
