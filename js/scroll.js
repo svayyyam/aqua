@@ -58,6 +58,34 @@
   playNext();
 })();
 
+// ── Homepage installation sequence ──
+// Wash the surface, apply the waterproofing membrane, then install the tiles.
+(function() {
+  const video = document.querySelector('[data-installation-sequence]');
+  if (!video) return;
+
+  const sources = [
+    'assets/compressed/high-pressure-washing-water.mp4',
+    'assets/compressed/waterproofing.mp4',
+    'assets/compressed/tile-installation.mp4'
+  ];
+  let current = 0;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = false;
+
+  const playNext = () => {
+    video.src = sources[current];
+    video.load();
+    video.play().catch(() => {});
+    current = (current + 1) % sources.length;
+  };
+  video.addEventListener('ended', playNext);
+  video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+  playNext();
+})();
+
 // Keep the installation walkthrough playing continuously on supported
 // browsers. Muted inline playback is allowed on mobile Safari/Chrome.
 (function() {
