@@ -1,6 +1,6 @@
 /* Background motion is optional; installation videos remain user-controlled. */
 (() => {
-  const motion = window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const backgrounds = [...document.querySelectorAll('video[data-background-video]')];
   const visible = new Set();
   const canAnimate = () => motion.matches && !navigator.connection?.saveData && !document.hidden;

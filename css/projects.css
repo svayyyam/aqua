@@ -31,6 +31,7 @@ body.projects-page {
   height: 100%;
   object-fit: cover;
   opacity: 0.5;
+  background: #040d1a;
 }
 .premium-hero__overlay {
   position: absolute;

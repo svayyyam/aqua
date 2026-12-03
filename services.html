@@ -31,20 +31,11 @@
   <link rel="stylesheet" href="css/process-parallax.css">
 </head>
 <body class="services-page">
-  <!-- Preloader -->
-  <div id="preloader" class="preloader">
-    <img decoding="async" src="assets/compressed/logo-white.webp" alt="Loading...">
+  <div class="route-loader" id="route-loader" aria-hidden="true">
+    <img src="assets/compressed/logo-white.webp" alt="Aqua Enterprise">
+    <span>Loading</span>
   </div>
-  <script>
-    window.addEventListener('load', () => {
-      const preloader = document.getElementById('preloader');
-      if (preloader) {
-        preloader.classList.add('hidden');
-        setTimeout(() => preloader.remove(), 600);
-      }
-    });
-  </script>
-
+  <!-- Preloader -->
   <!-- Navigation -->
   <header class="nav">
     <div class="nav__inner">

@@ -6,6 +6,12 @@
   const nav = document.querySelector('.nav');
   if (!nav) return;
 
+  const routeLoader = document.getElementById('route-loader');
+  const transitionTargets = new Set(['', 'index.html', 'projects.html']);
+  function routeName(href) {
+    try { return new URL(href, window.location.href).pathname.split('/').pop(); } catch (_) { return ''; }
+  }
+
   // Scroll-triggered background with rAF throttle
   let navTicking = false;
   let lastScrolled = false;
@@ -67,6 +73,22 @@
         document.body.style.overflow = '';
         syncMenu();
       }
+    });
+  }
+
+  // Keep the loader limited to Home, Projects and the shared logo link.
+  if (routeLoader) {
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const name = routeName(link.getAttribute('href'));
+      const current = window.location.pathname.split('/').pop() || 'index.html';
+      const isLogo = link.classList.contains('nav__logo');
+      if ((!isLogo && !transitionTargets.has(name)) || (name === current && !isLogo) || link.target === '_blank') return;
+      event.preventDefault();
+      routeLoader.classList.add('is-visible');
+      routeLoader.setAttribute('aria-hidden', 'false');
+      window.setTimeout(() => { window.location.href = link.href; }, 2000);
     });
   }
 
