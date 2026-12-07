@@ -73,11 +73,15 @@
   let current = 0;
   video.muted = true;
   video.defaultMuted = true;
+  video.volume = 0;
   video.playsInline = true;
   video.loop = false;
 
   const playNext = () => {
     video.src = sources[current];
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
     video.load();
     video.play().catch(() => {});
     current = (current + 1) % sources.length;
