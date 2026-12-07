@@ -65,6 +65,7 @@
   if (!video) return;
 
   const sources = [
+    'assets/compressed/process-surface-prep.mp4',
     'assets/compressed/high-pressure-washing-water.mp4',
     'assets/compressed/waterproofing.mp4',
     'assets/compressed/tile-installation.mp4'
